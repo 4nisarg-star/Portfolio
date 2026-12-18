@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LitOps Pace demo</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="demo.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"></head><body>
+<div class="wrap"><p style="padding-top:22px"><a class="back-link" href="../projects/litops-pace.html">Back to project</a></p>
+<h1>LitOps Pace: live demo</h1><p class="project-dek">Which client groups are going to miss their filing deadline? Every score below is computed in your browser from fictional sample data. Not affiliated with any law firm.</p>
+<div class="metrics" id="metrics"></div>
+<h2>Cohort queue</h2>
+<label>Fast-forward the calendar: <b id="ffv">0</b> days (assumes no one completes in the meantime)<input type="range" id="ff" min="0" max="30" value="0"></label>
+<div class="panel"><table><thead><tr><th>Cohort</th><th>Days left</th><th>Remaining</th><th>Score</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Try a cohort</h2><p class="note">Click a row above or change any value.</p>
+<div class="cols"><div class="panel">
+<label>Clients in cohort<input type="number" id="size" min="1"></label>
+<label>Clients remaining<input type="number" id="remaining" min="0"></label>
+<label>Days to deadline<input type="number" id="daysLeft" min="1"></label>
+<label>Total campaign days<input type="number" id="totalDays" min="1"></label>
+<label>Completions per business day (recent)<input type="number" id="perDay" min="0" step="0.1"></label>
+<label>Current milestone<select id="milestone"></select></label></div>
+<div class="panel"><div id="verdict"></div><ol class="steps" id="steps"></ol><p class="note" id="brief"></p></div></div>
+<script src="litops-engine.js"></script>
+<script>
+const C=[['West Coast','Medical records',152,34,9,180,0.8],['New York','Medical records',400,120,40,180,9],['California','Records review',900,300,45,180,5.5],
+['Illinois','Records review',260,70,67,180,1],['Texas','Evidence scoring',500,210,120,180,0.35],['Seattle','Identity verification',180,60,21,120,1.7],
+['Boston','Evidence scoring',120,40,95,180,0.1],['Florida','Client sign-off',14,6,30,90,0.3]]
+.map(([name,milestone,size,remaining,daysLeft,totalDays,perDay])=>({name,milestone,size,remaining,daysLeft,totalDays,perDay}));
+const $=id=>document.getElementById(id), F=['size','remaining','daysLeft','totalDays','perDay','milestone'];
+let sel=0;
+for(const m in MILESTONES) $('milestone').add(new Option(m));
+const shifted=c=>({...c,daysLeft:Math.max(1,c.daysLeft-+$('ff').value)});
+const tag=r=>`<span class="flag ${r.flag}">${r.label}</span>`;
+function queue(){
+  const res=C.map(c=>({c:shifted(c),r:score(shifted(c))}));
+  const hot=res.filter(x=>['red','orange'].includes(x.r.flag)), flagged=res.filter(x=>['red','orange','yellow'].includes(x.r.flag));
+  $('metrics').innerHTML=[[hot.length+' of '+res.length,'Cohorts needing action','Red or orange today'],
+   [hot.reduce((s,x)=>s+x.c.remaining,0),'Clients at risk','Still unfinished in those cohorts'],
+   [Math.round(flagged.length/res.length*100)+'%','Flag rate','Share of the queue an analyst sees flagged'],
+   [res.filter(x=>x.r.label==='Too small to score').length,'Held back as noise','Too few clients to score fairly']]
+   .map(([b,s,d])=>`<div class="metric"><b>${b}</b><strong>${s}</strong><span>${d}</span></div>`).join('');
+  $('rows').innerHTML=res.map((x,i)=>`<tr class="pick ${i===sel?'sel':''}" data-i="${i}" tabindex="0"><td>${x.c.name}<br><small>${x.c.milestone}</small></td><td>${x.c.daysLeft}</td><td>${x.c.remaining}</td><td>${x.r.adjusted!==undefined?x.r.adjusted.toFixed(0)+'%':'n/a'}</td><td>${tag(x.r)}</td></tr>`).join('');
+}
+function detail(){
+  const c={}; F.forEach(f=>c[f]=f==='milestone'?$(f).value:+$(f).value);
+  const r=score(c); $('verdict').innerHTML=tag(r); $('steps').innerHTML=r.steps.map(s=>`<li>${s}</li>`).join('');
+  $('brief').textContent=r.flag==='red'?`Attorney brief (templated in this demo): ${c.remaining} of ${c.size} clients have not cleared ${c.milestone.toLowerCase()} with ${c.daysLeft} days left.`+(c.perDay>0?` At the current pace they finish in about ${Math.ceil(c.remaining/c.perDay)} business days.`:''):'';
+}
+function load(i){sel=i;const c=shifted(C[i]);F.forEach(f=>$(f).value=c[f]);queue();detail();}
+$('rows').onclick=e=>{const t=e.target.closest('tr');if(t)load(+t.dataset.i)};
+$('rows').onkeydown=e=>{if(e.key==='Enter')load(+e.target.dataset.i)};
+F.forEach(f=>$(f).oninput=detail);
+$('ff').oninput=()=>{$('ffv').textContent=$('ff').value;load(sel)};
+load(0);
+</script></div></body></html>

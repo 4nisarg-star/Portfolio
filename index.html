@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisarg Brahmbhatt, Portfolio</title>
+<meta name="description" content="Business analytics, litigation ops, and applied AI systems built by Nisarg Brahmbhatt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nisarg Brahmbhatt, Portfolio">
+<meta property="og:description" content="Business analytics, litigation ops, and applied AI systems built by Nisarg Brahmbhatt.">
+<style>
+:root{--head:'Syne',sans-serif;--body:'Satoshi','Inter',-apple-system,sans-serif;--cyan:#0ff;--violet:#8a2be2;--ink:#f4f4f5;--line:rgba(255,255,255,0.08)}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}.ambient-orb{animation:none!important}}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.6;color:#e0e0e0;-webkit-font-smoothing:antialiased;
+  background:linear-gradient(135deg,#000000,#080b14,#141b29,#1f1f1f);position:relative;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--head);color:#fff;margin:0}
+p{color:#e8e8e8;line-height:1.6;margin:0}
+
+.ambient-orb{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;opacity:.28;pointer-events:none}
+.orb-1{width:60vw;height:60vh;background:radial-gradient(circle,#0ff 0%,transparent 60%);top:-10vh;left:-10vw;animation:floatOrb1 20s infinite alternate ease-in-out}
+.orb-2{width:50vw;height:50vh;background:radial-gradient(circle,#8a2be2 0%,transparent 60%);bottom:-10vh;right:-10vw;animation:floatOrb2 25s infinite alternate ease-in-out}
+@keyframes floatOrb1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(10vw,15vh) scale(1.1)}}
+@keyframes floatOrb2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-10vw,-10vh) scale(1.2)}}
+.noise-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:999;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.shell{max-width:1200px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+/* header: same recipe as the reference (fixed, 8px 40px, translucent black) */
+.site-header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(0,0,0,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,.3);display:flex;justify-content:space-between;align-items:center;padding:8px 40px}
+.nav-logo{font-family:var(--head);font-weight:700;font-size:clamp(1.1rem,3vw,1.4rem);color:var(--ink);letter-spacing:.1em;text-transform:uppercase;user-select:none;white-space:nowrap;line-height:1.2}
+.navbar{display:flex;gap:2rem;font-size:1rem;font-weight:300}
+.navbar a{color:#eee;position:relative;transition:color .3s,transform .3s,text-shadow .3s}
+.navbar a:hover,.navbar a.active-link{color:#fff;transform:translateY(-2px);text-shadow:0 0 12px rgba(255,255,255,.4)}
+.navbar a::after{content:"";position:absolute;bottom:-4px;left:0;width:0%;height:2px;background:#fff;transition:width .3s}
+.navbar a:hover::after,.navbar a.active-link::after{width:100%}
+@media (max-width:640px){.site-header{padding:8px 16px}.navbar{gap:14px;font-size:.85rem}}
+@media (max-width:440px){.nav-logo{display:none}.site-header{justify-content:center}.navbar{gap:12px}}
+
+section{position:relative;z-index:1}
+.section{scroll-margin-top:50px;padding:110px 0 70px}
+.section-title{font-family:var(--head);font-weight:700;font-size:clamp(1.5rem,5vw,2.5rem);color:#fff;text-align:center;letter-spacing:.05em;text-shadow:0 0 10px rgba(173,255,255,.2);margin:0 0 56px}
+
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* hero */
+.hero-section{width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 24px 40px}
+.minimal-title{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,7.4vw,5rem);color:#fff;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1.08;min-height:1.1em;text-wrap:balance}
+.minimal-title.board{letter-spacing:.02em;cursor:default}
+.board .sw{display:inline-block;white-space:nowrap}
+.flap{display:inline-block;position:relative;text-align:center;overflow:hidden;vertical-align:top}
+.flap .q{display:inline-block;will-change:transform,opacity}
+@media (prefers-reduced-motion: reduce){.flap .q{transform:none!important;opacity:1!important}}
+.minimal-subtitle{font-size:clamp(.8rem,1.5vw,1.1rem);color:#fff;font-weight:400;letter-spacing:.25em;text-transform:uppercase;margin:1.5rem 0 2rem;opacity:0;animation:fadeUp .8s ease-out .2s forwards}
+.minimal-socials{display:flex;gap:1.5rem;align-items:center;opacity:0;animation:fadeUp .8s ease-out .4s forwards}
+.minimal-socials a{display:block;line-height:0}
+.minimal-socials .tooltiptext{line-height:1.2;font-size:.85rem;padding:6px 12px}
+.minimal-icon{width:26px;height:26px;opacity:.75;transition:opacity .3s ease,transform .3s ease}
+.minimal-socials a:hover .minimal-icon{opacity:1;transform:translateY(-2px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* about */
+.editorial-content{display:flex;flex-direction:row;align-items:center;gap:3rem;max-width:1000px;margin:0 auto;padding:1rem 0}
+@media (max-width:720px){.editorial-content{flex-direction:column;gap:2rem}}
+.editorial-image-wrapper{flex-shrink:0;width:200px}
+.editorial-image{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;filter:grayscale(100%) contrast(1.1) brightness(.9);transition:filter .5s ease,transform .3s ease;box-shadow:0 0 20px rgba(0,255,255,.15)}
+.editorial-image:hover{filter:grayscale(0%) contrast(1) brightness(1);transform:scale(1.05)}
+.editorial-text{flex:1;display:flex;flex-direction:column;gap:1.3rem;text-align:left}
+@media (max-width:720px){.editorial-text{text-align:center}}
+.editorial-greeting{font-family:var(--head);font-size:clamp(1.4rem,3vw,1.8rem);font-weight:700;color:#fff;line-height:1.3;letter-spacing:-.01em}
+.editorial-bio{font-size:1.05rem;line-height:1.75;color:#f0f0f0}
+.editorial-bio strong{color:#fff;font-weight:700}
+
+/* timeline: reference layout */
+.timeline-container{position:relative;width:100%;max-width:800px;margin:6rem auto 2rem;padding:2rem 0}
+@media (min-width:768px){.timeline-container{padding-left:2rem}}
+.timeline-line-background{position:absolute;left:20px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.1)}
+.timeline-line-progress{position:absolute;left:0;top:0;width:100%;height:0;background:#fff}
+.timeline-items{display:flex;flex-direction:column;gap:3rem}
+.timeline-item{position:relative;padding-left:60px}
+.timeline-dot{position:absolute;left:17.5px;top:24px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.8);z-index:2}
+.timeline-content{background:rgba(255,255,255,.02);padding:2.5rem;border-radius:16px;border:1px solid rgba(255,255,255,.05);transition:border-color .3s ease;text-align:center}
+.timeline-content:hover{border-color:rgba(255,255,255,.15)}
+.timeline-year{font-size:.85rem;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;display:block}
+.timeline-title{font-size:1.5rem;color:#fff;margin:0 0 .25rem}
+.timeline-company{font-size:1.1rem;color:rgba(255,255,255,.8);font-weight:400;margin:0 0 1rem}
+.timeline-description{margin:0;color:rgba(255,255,255,.85);line-height:1.6}
+@media (max-width:600px){.timeline-content{padding:1.6rem 1.2rem}.timeline-item{padding-left:48px}}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1200px;margin:0 auto}
+@media (max-width:900px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.proj-grid{grid-template-columns:1fr}}
+.project-card{position:relative;background:#0a0a0a;aspect-ratio:16/11;overflow:hidden;border-radius:8px;display:block}
+.minimal-thumbnail{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.25,1,.5,1),filter .6s ease;filter:grayscale(80%) brightness(.6)}
+.project-card:hover .minimal-thumbnail{transform:scale(1.05);filter:grayscale(0%) contrast(1) brightness(1)}
+.proj-badge{position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:600;font-size:11px;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+.proj-badge .dot{width:6px;height:6px;border-radius:50%;background:#888}
+.proj-badge.live .dot{background:#fff}.proj-badge.demo .dot{background:var(--violet)}
+.minimal-overlay{position:absolute;inset:0;padding:1.6rem;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.4) 55%,transparent 100%);opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s cubic-bezier(.25,1,.5,1)}
+.project-card:hover .minimal-overlay{opacity:1;transform:translateY(0)}
+.minimal-overlay h3{font-size:clamp(1.3rem,3vw,1.7rem);font-weight:700;color:#fff;margin:0 0 .4rem;line-height:1.2}
+.minimal-overlay p{font-size:.92rem;color:#fff;margin:0}
+.proj-static-label{position:absolute;bottom:0;left:0;right:0;padding:16px 18px;transition:opacity .4s ease;background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
+.project-card:hover .proj-static-label{opacity:0}
+.proj-static-label h3{font-size:17px;font-weight:600;color:#fff;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+
+/* skills: reference table-list with grey-until-hover logos + tooltips */
+.skills-list-container{display:flex;flex-direction:column;gap:2rem;width:100%;max-width:900px;margin:0 auto}
+.skills-row{display:flex;align-items:center;justify-content:space-between;padding:2rem 0;border-bottom:1px solid rgba(255,255,255,.05);transition:background-color .3s ease}
+.skills-row:hover{background-color:rgba(255,255,255,.02)}
+.skills-category{font-size:clamp(1.25rem,3vw,1.5rem);color:#f4f4f5;margin:0;width:32%;padding-left:1rem;letter-spacing:.05em}
+.skills-icons-row{display:grid;grid-template-columns:repeat(7,1fr);gap:1.5rem 0;justify-items:center;align-items:center;width:68%}
+@media (max-width:768px){.skills-icons-row{grid-template-columns:repeat(4,1fr);width:100%}}
+@media (max-width:768px){.skills-row{flex-direction:column;align-items:flex-start;gap:1.5rem;padding:1.5rem 0}.skills-category{padding-left:0;width:100%}}
+.skill-mono-icon img{width:clamp(36px,6vw,46px);height:clamp(36px,6vw,46px);filter:grayscale(100%) brightness(1.5) opacity(.7);transition:transform .4s cubic-bezier(.175,.885,.32,1.275),filter .4s ease}
+.skill-mono-icon:hover img{transform:scale(1.3);filter:grayscale(0%) brightness(1) opacity(1)}
+.tooltip{position:relative;display:inline-block}
+.tooltiptext{position:absolute;bottom:130%;left:50%;transform:translateX(-50%) translateY(10px);background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 14px;border-radius:12px;font-size:.9rem;font-weight:500;white-space:nowrap;box-shadow:0 0 12px rgba(255,255,255,.12);opacity:0;visibility:hidden;transition:opacity .3s ease-in-out,transform .3s ease-in-out,visibility .3s;pointer-events:none;z-index:10}
+.tooltiptext::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border-width:6px;border-style:solid;border-color:rgba(255,255,255,.1) transparent transparent transparent}
+.tooltip:hover .tooltiptext,.tooltip:focus-within .tooltiptext{opacity:.95;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+/* contact: reference layout */
+.contact_section{width:100%;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:110px 4vw 5vh;position:relative}
+.contact-container{width:100%;max-width:700px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:40px;padding:60px 20px;text-align:center}
+.contact-title{font-size:clamp(1.5rem,5vw,2.5rem);text-align:center;letter-spacing:.05em;text-shadow:0 0 10px rgba(173,255,255,.2)}
+.contact-info{color:#fff;font-size:1.1rem;line-height:1.6}
+.contact-info p{color:#fff;margin:0 0 .6rem}
+.contact-info strong{color:#f4f4f5;font-weight:700}
+.contact-link{color:#fff;transition:color .3s ease}
+.contact-link:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.contact-form{display:flex;flex-direction:column;gap:24px;opacity:.95;width:100%}
+.input-group{position:relative;width:100%}
+.contact-form input,.contact-form textarea{width:100%;padding:16px 0 12px;border:none;border-bottom:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:1.1rem;resize:none;outline:none;transition:all .3s ease;font-family:inherit;border-radius:0}
+.contact-form textarea{min-height:120px}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,255,255,.55);transition:opacity .3s ease}
+.contact-form input:focus::placeholder,.contact-form textarea:focus::placeholder{opacity:0}
+.input-highlight{position:absolute;bottom:0;left:0;height:2px;width:0;background:#f4f4f5;transition:width .4s cubic-bezier(.175,.885,.32,1.275)}
+.contact-form input:focus~.input-highlight,.contact-form textarea:focus~.input-highlight{width:100%}
+.contact-form button{margin-top:16px;padding:16px;background:transparent;color:#f4f4f5;font-weight:600;font-size:1.1rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,.3);border-radius:8px;cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden;font-family:inherit;z-index:0}
+.contact-form button::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:#f4f4f5;transition:all .3s ease;z-index:-1}
+.contact-form button:hover{color:#050505;border-color:#f4f4f5}
+.contact-form button:hover::before{left:0}
+.contact-form button:disabled{opacity:.6;cursor:wait}
+.success-msg{text-align:center;color:#fff;font-weight:bold;animation:fadeUp .5s ease-in-out}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.minimal-footer{width:100%;padding:2rem 0;text-align:center;border-top:1px solid rgba(255,255,255,.05);margin-top:4rem;position:relative;z-index:1}
+.minimal-footer p{color:rgba(255,255,255,.6);font-size:.85rem;letter-spacing:.05em;margin:0}
+
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
+::selection{background-color:rgba(255,255,255,.2);color:#fff}
+::-webkit-scrollbar{width:8px;background:#0a0a0a}
+::-webkit-scrollbar-track{background:#0a0a0a;border-left:1px solid rgba(255,255,255,.05)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+<form name="contact" netlify netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="contact">
+  <input type="email" name="email">
+  <input type="tel" name="phone">
+  <input type="text" name="subject">
+  <textarea name="message"></textarea>
+  <input name="bot-field">
+</form>
+
+<div class="ambient-orb orb-1"></div>
+<div class="ambient-orb orb-2"></div>
+
+<header class="site-header">
+  <a href="#home" class="nav-logo">[ NB ]</a>
+  <nav class="navbar" id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero-section" id="home">
+  <h1 class="minimal-title board" id="scramble" aria-label="Nisarg Brahmbhatt">NISARG BRAHMBHATT</h1>
+  <p class="minimal-subtitle">Business Analytics &amp; Applied AI</p>
+  <div class="minimal-socials">
+    <span class="magnetic"><a class="tooltip" href="https://linkedin.com/in/nisarg-brahmbhatt" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="minimal-icon" viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5A2.5 2.5 0 112.5 6 2.5 2.5 0 014.98 3.5zM3 8.98h4V21H3zM9 8.98h3.8v1.64h.05a4.17 4.17 0 013.75-2.06c4 0 4.75 2.63 4.75 6.05V21h-4v-5.33c0-1.27 0-2.9-1.77-2.9s-2.04 1.38-2.04 2.81V21H9z"/></svg><span class="tooltiptext">LinkedIn</span></a></span>
+    <span class="magnetic"><a class="tooltip" href="https://github.com/4nisarg-star" target="_blank" rel="noopener" aria-label="GitHub"><svg class="minimal-icon" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0112 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.58.69.48A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg><span class="tooltiptext">GitHub</span></a></span>
+    <span class="magnetic"><a class="tooltip" href="mailto:4nisarg@gmail.com" aria-label="Email"><svg class="minimal-icon" viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.5L20 7H4zM4 9v8h16V9l-8 5z"/></svg><span class="tooltiptext">Email</span></a></span>
+    <span class="magnetic"><a class="tooltip" href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Resume"><svg class="minimal-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg><span class="tooltiptext">Resume (PDF)</span></a></span>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="shell">
+    <h2 class="section-title reveal">About Me</h2>
+    <div class="editorial-content">
+      <div class="editorial-image-wrapper reveal">
+        <img class="editorial-image" src="assets/img/headshot.jpg" alt="Nisarg Brahmbhatt">
+      </div>
+      <div class="editorial-text reveal">
+        <p class="editorial-greeting">Business Analytics &amp; Applied AI</p>
+        <p class="editorial-bio">I'm a <strong>Business Analytics and Business Administration</strong> graduate from DePaul University's Driehaus College of Business, focused on where data, operations, and applied AI meet. I build a <strong>litigation-ops pace engine</strong>, a <strong>resume tailoring app</strong> that refuses to let the model invent anything, and a live transit tracker I still maintain. On the sales side, I run outbound and build prospecting pipelines at an early-stage AI startup. Longer term, I'm working toward the intersection of business operations and AI governance, pairing analytical rigor with hands-on building.</p>
+      </div>
+    </div>
+
+    <div class="timeline-container" id="timeline">
+      <div class="timeline-line-background"><div class="timeline-line-progress" id="tl-progress"></div></div>
+      <div class="timeline-items">
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="reveal"><div class="timeline-content"><span class="timeline-year">Aug 2026 – Present</span><h3 class="timeline-title">Sales Operations Intern</h3><h4 class="timeline-company">Kachi AI (Remote)</h4><p class="timeline-description">Built an Apollo.io prospecting profile for Director-to-CMO buyers, scored a target list down to 30 fit companies, and compared outbound tools (Rox, Clay, Smartwriter, Apollo) before running LinkedIn and email outreach.</p></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="reveal"><div class="timeline-content"><span class="timeline-year">Jul 2026 – Present</span><h3 class="timeline-title">Crew Member</h3><h4 class="timeline-company">Trader Joe's (Chicago, IL)</h4><p class="timeline-description">Rotate across register, backstock, and section upkeep while meeting a per-hour task standard in a fast, customer-facing environment.</p></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="reveal"><div class="timeline-content"><span class="timeline-year">Mar 2026 – Jun 2026</span><h3 class="timeline-title">Applied AI Analyst</h3><h4 class="timeline-company">Applied AI Labs, DePaul University (BUA 320)</h4><p class="timeline-description">Directed AI to build and debug a receivables classifier to 100% reconciliation across 200 records, and audited AI-generated statistics and sentiment labels for errors. Designed a grounding framework that caught a hallucination on an undocumented policy.</p></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="reveal"><div class="timeline-content"><span class="timeline-year">Sep 2025 – Mar 2026</span><h3 class="timeline-title">Sales Intern</h3><h4 class="timeline-company">istash (Chicago, IL)</h4><p class="timeline-description">Ran cold outreach at 20+ contacts a week, onboarded 2 merchants and 31 users, and fed merchant feedback back to the team, contributing to a 14% lift in new merchants scheduling demos.</p></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="reveal"><div class="timeline-content"><span class="timeline-year">Jun 2025 – Jun 2026</span><h3 class="timeline-title">Treasurer</h3><h4 class="timeline-company">Sigma Chi, Lambda Omega Chapter (Chicago, IL)</h4><p class="timeline-description">Managed a $70,000 annual budget and cut quarterly variance by 12%. Built a 3-stage SMS escalation that raised members current on dues from 21 to 41, and amended bylaws to create a reserve and emergency fund.</p></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="reveal"><div class="timeline-content"><span class="timeline-year">May 2023 – May 2024</span><h3 class="timeline-title">Legislative Representative</h3><h4 class="timeline-company">Associated Students of Ohlone College (Fremont, CA)</h4><p class="timeline-description">Chaired council proceedings under Robert's Rules of Order and the Brown Act, keeping every meeting procedurally and legally compliant. Interpreted the ASOC Constitution and Bylaws to adjudicate disputes and led formal member-removal proceedings to a defensible outcome.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="shell">
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="proj-grid">
+
+        <a class="project-card reveal" href="projects/resume-builder.html">
+          <span class="proj-badge demo"><span class="dot"></span>Live demo</span>
+          <img class="minimal-thumbnail" src="assets/img/thumb-resume.png" alt="Resume Builder">
+          <div class="proj-static-label"><h3>Resume Builder</h3></div>
+          <div class="minimal-overlay"><h3>Resume Builder</h3><p>Claude API · JavaScript · 122 tests</p></div>
+        </a>
+
+        <a class="project-card reveal" href="projects/litops-pace.html">
+          <span class="proj-badge demo"><span class="dot"></span>Prototype · Demo</span>
+          <img class="minimal-thumbnail" src="assets/img/thumb-litops.png" alt="LitOps Pace">
+          <div class="proj-static-label"><h3>LitOps Pace Intelligence</h3></div>
+          <div class="minimal-overlay"><h3>LitOps Pace Intelligence</h3><p>Python · SQL · Scoring engine</p></div>
+        </a>
+
+        <a class="project-card reveal" href="projects/cta-tracker.html">
+          <span class="proj-badge live"><span class="dot"></span>Live · Demo</span>
+          <img class="minimal-thumbnail" src="assets/img/thumb-cta.png" alt="Berwyn Red Line Tracker">
+          <div class="proj-static-label"><h3>Berwyn Red Line Tracker</h3></div>
+          <div class="minimal-overlay"><h3>Berwyn Red Line Tracker</h3><p>PWA · Live CTA API · Netlify</p></div>
+        </a>
+
+        <a class="project-card reveal" href="projects/laundry-assistant.html">
+          <span class="proj-badge live"><span class="dot"></span>Live</span>
+          <img class="minimal-thumbnail" src="assets/img/thumb-laundry.png" alt="LG Laundry Assistant">
+          <div class="proj-static-label"><h3>LG Laundry Assistant</h3></div>
+          <div class="minimal-overlay"><h3>LG Laundry Assistant</h3><p>Voice UI · Structured data · Vercel</p></div>
+        </a>
+
+        <a class="project-card reveal" href="projects/senyum-rakyat.html">
+          <span class="proj-badge"><span class="dot"></span>Business plan</span>
+          <img class="minimal-thumbnail" src="assets/img/thumb-senyum.png" alt="Senyum Rakyat">
+          <div class="proj-static-label"><h3>Senyum Rakyat</h3></div>
+          <div class="minimal-overlay"><h3>Senyum Rakyat</h3><p>Market entry · Financial modeling</p></div>
+        </a>
+
+        <a class="project-card reveal" href="projects/personal-os.html">
+          <span class="proj-badge"><span class="dot"></span>In build</span>
+          <img class="minimal-thumbnail" src="assets/img/thumb-personalos.png" alt="Personal Operating System">
+          <div class="proj-static-label"><h3>Personal Operating System</h3></div>
+          <div class="minimal-overlay"><h3>Personal Operating System</h3><p>Claude API · Node.js · Trust boundaries</p></div>
+        </a>
+
+      </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="shell">
+    <h2 class="section-title reveal">Core Expertise</h2>
+    <div class="skills-list-container">
+      <div class="skills-row reveal"><h3 class="skills-category">Data &amp; Analytics</h3><div class="skills-icons-row"><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/python.svg" alt="Python"><span class="tooltiptext">Python</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/pandas.svg" alt="Pandas"><span class="tooltiptext">Pandas</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/numpy.svg" alt="NumPy"><span class="tooltiptext">NumPy</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/r.svg" alt="R"><span class="tooltiptext">R</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/sql.svg" alt="SQL"><span class="tooltiptext">SQL</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/mysql.svg" alt="MySQL"><span class="tooltiptext">MySQL</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/powerbi.svg" alt="Power BI"><span class="tooltiptext">Power BI</span></div></div></div>
+      <div class="skills-row reveal"><h3 class="skills-category">Web Development &amp; Deployment</h3><div class="skills-icons-row"><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/html.svg" alt="HTML"><span class="tooltiptext">HTML</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/css.svg" alt="CSS"><span class="tooltiptext">CSS</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/javascript.svg" alt="JavaScript"><span class="tooltiptext">JavaScript</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/netlify.svg" alt="Netlify"><span class="tooltiptext">Netlify</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/vercel.svg" alt="Vercel"><span class="tooltiptext">Vercel</span></div></div></div>
+      <div class="skills-row reveal"><h3 class="skills-category">AI &amp; Office Tools</h3><div class="skills-icons-row"><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/chatgpt.svg" alt="ChatGPT"><span class="tooltiptext">ChatGPT</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/claudecode.svg" alt="Claude Code"><span class="tooltiptext">Claude Code</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/codex.svg" alt="Codex"><span class="tooltiptext">Codex</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/claude.svg" alt="Claude API"><span class="tooltiptext">Claude API</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/mcp.svg" alt="MCP"><span class="tooltiptext">MCP</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/microsoft.svg" alt="Microsoft Suite"><span class="tooltiptext">Microsoft Suite</span></div><div class="tooltip skill-mono-icon" tabindex="0"><img src="assets/icons/visio.svg" alt="Visio"><span class="tooltiptext">Visio</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact_section section" id="contact">
+  <div class="contact-container reveal">
+    <h2 class="contact-title">Contact</h2>
+    <div class="contact-info">
+      <p><strong>Email:</strong> <a href="mailto:4nisarg@gmail.com" class="contact-link">4nisarg@gmail.com</a></p>
+      <p><strong>Location:</strong> Chicago, IL</p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/4nisarg-star" target="_blank" rel="noopener" class="contact-link">github.com/4nisarg-star</a></p>
+    </div>
+    <form class="contact-form" id="contact-form" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div id="form-fields" style="display:flex;flex-direction:column;gap:24px">
+        <div class="input-group"><input id="email" type="email" name="email" placeholder="Your email" required><span class="input-highlight"></span></div>
+        <div class="input-group"><input id="phone" type="tel" name="phone" placeholder="Your number"><span class="input-highlight"></span></div>
+        <div class="input-group"><input id="subject" name="subject" placeholder="Subject" required><span class="input-highlight"></span></div>
+        <div class="input-group"><textarea id="message" name="message" placeholder="Your message" required></textarea><span class="input-highlight"></span></div>
+        <button type="submit" id="send-btn">Send</button>
+      </div>
+      <p class="success-msg" id="form-msg" hidden></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="minimal-footer"><p>&copy; 2026 Nisarg Brahmbhatt.</p></footer>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+/* smooth scrolling: same Lenis settings as the reference site */
+let lenis=null;
+if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),orientation:"vertical",gestureOrientation:"vertical",smoothWheel:true,wheelMultiplier:1});
+  (function raf(time){lenis.raf(time);requestAnimationFrame(raf)})(performance.now());
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
+  const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();
+  if(lenis)lenis.scrollTo(t,{offset:a.getAttribute("href")==="#home"?0:-50});else t.scrollIntoView({behavior:"smooth"});
+}));
+/* name: solari-style short roll, eases to a stop, staggered left to right.
+   letter slots are locked to final width so nothing shifts; plays once, no hover replay. */
+(function(){
+  const el=document.getElementById('scramble'); if(!el) return;
+  const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ', text=el.textContent.trim().toUpperCase();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){return;}
+  const flaps=[];
+  el.textContent='';
+  text.split(' ').forEach((w,wi,arr)=>{
+    const sw=document.createElement('span');sw.className='sw';sw.setAttribute('aria-hidden','true');
+    [...w].forEach(c=>{
+      const f=document.createElement('span');f.className='flap';
+      const q=document.createElement('span');q.className='q';q.textContent=c;
+      f.appendChild(q);sw.appendChild(f);
+      flaps.push({f,q,target:c});
+    });
+    el.appendChild(sw);
+    if(wi<arr.length-1) el.appendChild(document.createTextNode('\u00A0'));
+  });
+  function roll(fl,i){
+    return new Promise(res=>{
+      const steps=9+((AB.indexOf(fl.target)+5)%7);
+      let n=0, idx=(AB.indexOf(fl.target)-steps+260)%26;
+      const start=performance.now(), delay=i*55, dur=300+steps*16;
+      function fr(now){
+        const t=now-start-delay;
+        if(t<0){requestAnimationFrame(fr);return;}
+        const p=Math.min(1,t/dur), e=1-Math.pow(1-p,3), want=Math.floor(e*steps);
+        while(n<want){idx=(idx+1)%26;fl.q.textContent=AB[idx];n++;}
+        const frac=(e*steps)-want;
+        fl.q.style.transform='translateY('+(-frac*10)+'%)';
+        fl.q.style.opacity=(0.6+0.4*p).toFixed(3);
+        if(p>=1){fl.q.textContent=fl.target;fl.q.style.transform='none';fl.q.style.opacity='1';return res();}
+        requestAnimationFrame(fr);
+      }
+      requestAnimationFrame(fr);
+    });
+  }
+  // lock each slot to its final letter width so layout never shifts, then play once
+  requestAnimationFrame(()=>{
+    flaps.forEach(fl=>{const r=fl.f.getBoundingClientRect();fl.f.style.width=r.width+'px';fl.f.style.height=r.height+'px';});
+    flaps.forEach(f=>{f.q.textContent=AB[(AB.indexOf(f.target)+18)%26];f.q.style.opacity='.6';});
+    setTimeout(()=>flaps.forEach((f,i)=>roll(f,i)),300);
+  });
+})();
+
+document.querySelectorAll('.magnetic').forEach(elm=>{
+  elm.style.display='inline-block';elm.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';
+  elm.addEventListener('pointermove',e=>{const r=elm.getBoundingClientRect();elm.style.transform='translate('+((e.clientX-(r.left+r.width/2))*0.2)+'px,'+((e.clientY-(r.top+r.height/2))*0.2)+'px)'});
+  elm.addEventListener('pointerleave',()=>{elm.style.transform='translate(0,0)'});
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%5,4)*55)+'ms';io.observe(el)});
+
+/* timeline progress line fills as you scroll */
+(function(){
+  const box=document.getElementById('timeline'),bar=document.getElementById('tl-progress');
+  function upd(){const r=box.getBoundingClientRect(),c=innerHeight/2;const p=Math.min(1,Math.max(0,(c-r.top)/r.height));bar.style.height=(p*100)+'%'}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+
+const links=new Map([...document.querySelectorAll('#nav a')].map(a=>[a.getAttribute('href').slice(1),a]));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active-link'));links.get(e.target.id)?.classList.add('active-link')}}),{threshold:.4});
+document.querySelectorAll('main section').forEach(s=>so.observe(s));
+
+/* contact form: Netlify Forms via fetch */
+(function(){
+  const f=document.getElementById('contact-form'),msg=document.getElementById('form-msg'),fields=document.getElementById('form-fields'),btn=document.getElementById('send-btn');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();btn.disabled=true;
+    try{
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+      if(!r.ok)throw 0;
+      f.reset();fields.hidden=true;fields.style.display='none';msg.hidden=false;msg.textContent='Message Sent!';
+      setTimeout(()=>{msg.hidden=true;fields.style.display='flex';fields.hidden=false;btn.disabled=false},3000);
+    }catch(_){msg.hidden=false;msg.innerHTML='Could not send. Please email <a class="contact-link" href="mailto:4nisarg@gmail.com">4nisarg@gmail.com</a>.';btn.disabled=false}
+  });
+})();
+</script>
+</body>
+</html>

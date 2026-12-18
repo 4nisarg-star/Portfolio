@@ -1,0 +1,29 @@
+.demo-bar { max-width: 1100px; margin: 16px auto 0; padding: 0 24px; }
+.demo-card { border: 1px solid var(--accent-dim); border-radius: 10px; background: var(--surface); padding: 14px 16px; }
+.demo-card p { margin: 0 0 10px; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.demo-card details { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+.demo-card summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.demo-flow { margin: 8px 0 0; padding-left: 20px; }
+.demo-flow li { margin-bottom: 4px; }
+#demo-log { list-style: none; margin: 8px 0 0; padding: 0; max-height: 220px; overflow: auto; }
+#demo-log li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+.demo-step { font-weight: 600; min-width: 170px; }
+.demo-model { color: var(--custom-tag); min-width: 48px; }
+.demo-did { flex: 1; min-width: 200px; color: var(--text-muted); }
+.demo-cost { color: var(--success); font-variant-numeric: tabular-nums; }
+.demo-jobs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+.demo-job { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 12.5px; line-height: 1.35; cursor: pointer; }
+.demo-job:hover, .demo-job.on { border-color: var(--accent); }
+.demo-job.on { background: var(--accent-dim); }
+.demo-co { color: var(--custom-tag); font-size: 11.5px; }
+.demo-fit { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--success); }
+.demo-job[data-level="3"] .demo-fit, .demo-job[data-level="2"] .demo-fit { color: var(--warn); }
+.demo-job[data-level="1"] .demo-fit { color: var(--danger); }
+.demo-edits { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-edits .mini-label { width: 100%; }
+.demo-edit { flex: 1 1 160px; display: flex; flex-direction: column; text-align: left; gap: 2px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer; }
+.demo-edit span { color: var(--text-muted); font-size: 11.5px; }
+.demo-edit:hover, .demo-edit.on { border-color: var(--accent); }
+@media (max-width: 900px) { .demo-jobs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .demo-jobs { grid-template-columns: 1fr; } }

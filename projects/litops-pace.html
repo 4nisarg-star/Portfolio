@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LitOps Pace Intelligence System, Nisarg Brahmbhatt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e16;
+  --sidebar: #0e1320;
+  --card: rgba(255,255,255,0.03);
+  --card-hover: rgba(255,255,255,0.06);
+  --divider: rgba(255,255,255,0.09);
+  --divider-strong: rgba(255,255,255,0.16);
+  --text: rgba(255,255,255,0.92);
+  --text-secondary: rgba(226,232,240,0.62);
+  --text-tertiary: rgba(226,232,240,0.4);
+  --yellow: #2dd4bf;
+  --yellow-dim: rgba(45,212,191,0.14);
+  --teal: #2dd4bf;
+  --violet: #8b5cf6;
+  --green: #30D158;
+  --blue: #2dd4bf;
+  --maxw: 720px;
+  --display: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif { font-family: var(--display); font-weight: 600; letter-spacing: 0.005em; }
+.mono { font-family: var(--display); font-weight: 600; letter-spacing: 0.02em; }
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+
+img { max-width: 100%; display: block; }
+
+.shell { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+.site-header {
+  border-bottom: 1px solid var(--divider);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  background: rgba(10,14,22,0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  z-index: 10;
+}
+.site-header .shell { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; max-width: 860px; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand-mark { width: 26px; height: 26px; border-radius: 7px; background: var(--yellow); display: flex; align-items: center; justify-content: center; color: #07140f; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.brand-name { font-size: 14.5px; font-weight: 600; color: var(--text); }
+.site-nav { display: flex; gap: 4px; font-size: 13.5px; }
+.site-nav a { color: var(--text-secondary); padding: 7px 12px; border-radius: 7px; transition: background .12s ease, color .12s ease; }
+.site-nav a:hover { color: var(--text); background: var(--card); }
+
+.hero { padding: 56px 0 40px; max-width: 860px; margin: 0 auto; }
+.hero-eyebrow { font-size: 13px; font-weight: 590; color: var(--text-tertiary); margin-bottom: 10px; }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 16px; max-width: 640px; color: var(--text); }
+.hero h1 em { color: var(--yellow); font-style: normal; }
+.hero-sub { color: var(--text-secondary); font-size: 16px; max-width: 540px; margin: 0 0 24px; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 12.5px; font-weight: 500; padding: 6px 11px; background: var(--card); border-radius: 7px; color: var(--text-secondary); }
+
+.transit { display: none; }
+
+.work { padding: 8px 0 70px; max-width: 860px; margin: 0 auto; }
+.section-label { font-size: 13px; font-weight: 590; color: var(--text-tertiary); margin: 30px 0 10px; padding: 0 4px; }
+.case-list { display: flex; flex-direction: column; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--divider); }
+
+.case-card {
+  display: block;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--divider);
+  position: relative;
+  transition: background .1s ease;
+}
+.case-card::before { display: none; }
+.case-list .case-card:last-child { border-bottom: none; }
+.case-card:hover { background: var(--card-hover); }
+/* trailing affordance intentionally removed */
+
+.case-top { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
+.case-num { display: none; }
+.case-status { font-size: 12px; font-weight: 500; color: var(--text-tertiary); position: relative; padding-left: 13px; }
+.case-status::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--text-tertiary); }
+.status-live::before { background: var(--green); }
+.status-live { color: var(--green); }
+.status-build::before { background: var(--yellow); }
+.status-build { color: var(--yellow); }
+.status-doc::before { background: var(--blue); }
+.status-doc { color: var(--blue); }
+
+.case-card h3 { font-family: var(--display); font-size: 17px; font-weight: 600; margin: 0 0 3px; letter-spacing: -0.005em; }
+.case-card p { color: var(--text-secondary); font-size: 14px; margin: 0 0 8px; max-width: 600px; line-height: 1.42; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.case-tags span { font-size: 11.5px; color: var(--text-tertiary); }
+.case-tags span:not(:last-child)::after { content: '/'; margin-left: 6px; color: var(--text-tertiary); }
+
+.back-link { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; color: var(--blue); margin-bottom: 22px; font-weight: 400; }
+.back-link:hover { opacity: 0.75; }
+
+.project-header { padding: 34px 0 30px; max-width: 860px; margin: 0 auto; }
+.project-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.project-meta .tag { background: transparent; padding: 0; color: var(--text-tertiary); font-size: 13px; }
+.project-meta .tag:not(:last-child)::after { content: '/'; margin-left: 8px; color: var(--text-tertiary); }
+.project-header h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 4.4vw, 34px); letter-spacing: -0.015em; margin: 0 0 12px; }
+.project-dek { color: var(--text-secondary); font-size: 16px; max-width: 580px; margin: 0 0 22px; line-height: 1.5; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font-size: 14.5px; font-weight: 590; padding: 10px 16px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary { background: var(--teal); color: #07140f; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--divider-strong); }
+.btn-ghost:hover { background: var(--card-hover); }
+
+.project-body { padding: 10px 0 20px; max-width: 860px; margin: 0 auto; }
+.project-body section { margin-bottom: 40px; }
+.project-body h2 { font-family: var(--display); font-size: 19px; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.01em; }
+.project-body h2 .kicker { font-size: 12.5px; font-weight: 590; text-transform: none; color: var(--text-tertiary); display: block; margin-bottom: 6px; }
+.project-body p { color: var(--text-secondary); font-size: 15px; max-width: 640px; margin: 0 0 12px; line-height: 1.55; }
+.project-body strong { color: var(--text); font-weight: 600; }
+
+.figure { border: 1px solid var(--divider); border-radius: 14px; overflow: hidden; background: var(--card); margin: 18px 0; }
+.figure img, .figure object { display: block; width: 100%; }
+.figure-cap { font-size: 12.5px; color: var(--text-tertiary); padding: 10px 14px; border-top: 1px solid var(--divider); }
+.figure.svg-figure { padding: 20px; background: var(--card); }
+.figure.svg-figure-light { padding: 18px; background: #0e1320; border-radius: 14px; }
+.figure.svg-figure-light .figure-cap { background: var(--card); color: var(--text-tertiary); border-top: 1px solid var(--divider); }
+
+.shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 720px) { .shot-grid { grid-template-columns: 1fr; } }
+
+.stat-row { display: flex; gap: 26px; flex-wrap: wrap; margin: 18px 0; }
+.stat { min-width: 110px; }
+.stat b { display: block; font-size: 24px; color: var(--text); font-weight: 700; letter-spacing: -0.01em; }
+.stat span { font-size: 12px; color: var(--text-tertiary); }
+
+.pull { border-left: 3px solid var(--yellow); padding-left: 16px; font-size: 16.5px; color: var(--text); margin: 22px 0; max-width: 600px; line-height: 1.5; font-weight: 500; }
+
+table.data-table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 16px 0; background: var(--card); border-radius: 12px; overflow: hidden; }
+table.data-table th, table.data-table td { border-bottom: 1px solid var(--divider); padding: 10px 14px; text-align: left; }
+table.data-table th { font-size: 12px; color: var(--text-tertiary); font-weight: 590; }
+table.data-table td { color: var(--text-secondary); }
+table.data-table td.num { color: var(--text); font-weight: 500; }
+table.data-table tr:last-child td { border-bottom: none; }
+
+.about { padding: 30px 0 60px; max-width: 860px; margin: 0 auto; }
+.about p { color: var(--text-secondary); max-width: 620px; font-size: 15px; line-height: 1.55; }
+
+.site-footer { border-top: 1px solid var(--divider); padding: 24px 0 46px; }
+.site-footer .shell { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; max-width: 860px; }
+.footer-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--text-secondary); }
+.footer-links a:hover { color: var(--text); }
+.footer-stamp { font-size: 12.5px; color: var(--text-tertiary); }
+
+@media (max-width: 640px) {
+  .case-card { padding: 14px 16px; }
+}
+
+
+body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(640px 520px at 12% 4%, rgba(45,212,191,0.15), transparent 60%),
+  radial-gradient(760px 620px at 92% 90%, rgba(139,92,246,0.15), transparent 62%), var(--bg);}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");}
+
+
+/* ===== v3 theme: matches homepage ===== */
+:root{--bg:transparent;--sidebar:transparent;--yellow:#fff;--teal:#fff;--blue:#fff;--violet:#8a2be2;
+  --text:#fff;--text-secondary:rgba(255,255,255,.82);--text-tertiary:rgba(255,255,255,.6);
+  --display:'Syne',sans-serif;--body:'Satoshi','Inter',-apple-system,sans-serif}
+html{scroll-behavior:auto;overflow-x:hidden}
+body{background:linear-gradient(135deg,#000000,#080b14,#141b29,#1f1f1f)!important;position:relative;overflow-x:hidden;padding-top:50px}
+body::before,body::after{display:none!important}
+h1,h2,h3,h4{font-family:var(--display);color:#fff}
+.ambient-orb{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;opacity:.28;pointer-events:none}
+.orb-1{width:60vw;height:60vh;background:radial-gradient(circle,#0ff 0%,transparent 60%);top:-10vh;left:-10vw;animation:floatOrb1 20s infinite alternate ease-in-out}
+.orb-2{width:50vw;height:50vh;background:radial-gradient(circle,#8a2be2 0%,transparent 60%);bottom:-10vh;right:-10vw;animation:floatOrb2 25s infinite alternate ease-in-out}
+@keyframes floatOrb1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(10vw,15vh) scale(1.1)}}
+@keyframes floatOrb2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-10vw,-10vh) scale(1.2)}}
+.site-header,main,.hero,.project-header,.project-body,.about,.site-footer,.shell,.work{position:relative;z-index:1}
+.site-header{position:fixed!important;top:0;left:0;width:100%;z-index:1000!important;background:rgba(0,0,0,.3)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;box-shadow:0 2px 10px rgba(0,0,0,.3);border-bottom:none!important;display:flex;justify-content:space-between;align-items:center;padding:8px 40px!important}
+.nav-logo{font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,3vw,1.4rem);color:#f4f4f5;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;line-height:1.2}
+.navbar{display:flex;gap:2rem;font-size:1rem;font-weight:300}
+.navbar a{color:#eee;position:relative;transition:color .3s,transform .3s,text-shadow .3s}
+.navbar a:hover{color:#fff;transform:translateY(-2px);text-shadow:0 0 12px rgba(255,255,255,.4)}
+.navbar a::after{content:"";position:absolute;bottom:-4px;left:0;width:0%;height:2px;background:#fff;transition:width .3s}
+.navbar a:hover::after{width:100%}
+@media (max-width:640px){.site-header{padding:8px 16px!important}.navbar{gap:14px;font-size:.85rem}}
+@media (max-width:440px){.nav-logo{display:none}.site-header{justify-content:center}}
+.btn-primary{background:#fff!important;color:#000!important}
+.btn-ghost{background:rgba(255,255,255,.04)}
+.hero h1 em{color:#fff}
+.back-link{color:#fff!important}
+.case-list,.figure,.figure.svg-figure{background:rgba(255,255,255,.02)}
+.figure.svg-figure-light{background:rgba(255,255,255,.03)!important}
+.pull{border-left-color:#fff}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+::selection{background:rgba(255,255,255,.2);color:#fff}
+::-webkit-scrollbar{width:8px;background:#0a0a0a}
+::-webkit-scrollbar-track{background:#0a0a0a;border-left:1px solid rgba(255,255,255,.05)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.4)}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="description" content="A self-directed systems design project modeling litigation operations pace analytics: daily scoring across many campaigns with a 3-level escalation chain.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LitOps Pace Intelligence System, Nisarg Brahmbhatt">
+<meta property="og:description" content="A self-directed systems design project modeling litigation operations pace analytics: daily scoring across many campaigns with a 3-level escalation chain.">
+<meta property="og:image" content="../assets/img/litops-analyst-queue.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<div class="ambient-orb orb-1"></div>
+<div class="ambient-orb orb-2"></div>
+
+<header class="site-header">
+  <a href="../index.html#home" class="nav-logo">[ NB ]</a>
+  <nav class="navbar">
+    <a href="../index.html#home">Home</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="shell">
+  <a class="back-link mono" href="../index.html#projects">Back to projects</a>
+</div>
+
+<section class="project-header">
+  <div class="shell">
+    <div class="project-meta">
+      <span class="tag mono">CASE 02</span>
+      <span class="tag mono">PYTHON · SQL · JAVASCRIPT</span>
+      <span class="tag mono">JUNE 2026</span>
+    </div>
+    <h1 class="serif">LitOps Pace Intelligence System</h1>
+    <p class="project-dek">A self-directed systems design project modeling the litigation operations analytics platform a firm like Keller Postman LLC would run, designed to score client milestone pace daily across many campaigns.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="../demos/litops.html">Try the demo</a></div>
+  </div>
+</section>
+
+<section class="project-body">
+  <div class="shell">
+
+    <section>
+      <h2><span class="kicker">The Problem</span>Pace problems surface too late to act on</h2>
+      <p>Across a portfolio of litigation campaigns, cohorts of clients move through milestones, records review, evidence scoring, client sign-off, at wildly different rates. A cohort quietly falling behind on a hard filing deadline is a legal risk, but by the time it's obvious in a spreadsheet, there may be only days left to fix it. The system's job is to surface that risk automatically, every day, before it becomes urgent.</p>
+      <div class="stat-row">
+        <div class="stat"><b>6</b><span>Milestone types weighted</span></div>
+        <div class="stat"><b>8-step</b><span>Scoring pipeline</span></div>
+        <div class="stat"><b>3-level</b><span>Escalation chain</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="kicker">Architecture</span>From raw data to a human decision</h2>
+      <p>The pipeline runs an eligibility check, feeds qualifying cohorts into a scoring engine, and sorts the output into flagged cohorts by severity. Anything flagged reaches an analyst review queue; if it needs more than an analyst can resolve, it escalates to a director review thread with an AI-generated attorney brief attached, and every step of that escalation is logged.</p>
+      <div class="figure svg-figure-light">
+        <object data="../assets/img/litops-architecture.svg" type="image/svg+xml" style="width:100%" aria-label="Data flow diagram: eligibility check to scoring engine to flagged cohorts to analyst queue, escalating to an AI attorney brief and director review, then a human decision and an escalation log"><a href="../assets/img/litops-architecture.svg" target="_blank" rel="noopener">View the data flow diagram</a></object>
+        <div class="figure-cap">Data flow: eligibility check -&gt; scoring engine -&gt; flagged cohorts -&gt; analyst queue -&gt; AI attorney brief / director review -&gt; human decision -&gt; escalation log</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="kicker">The Math</span>A scoring formula that survived stress-testing</h2>
+      <p>A pace score is only useful if it's calibrated. The scoring formula went through five rounds of stress-testing in design: correcting for noise in small cohorts, building an adaptive lookback window that shortens as deadlines tighten, shaping the urgency multiplier curve so it escalates smoothly rather than in steps, testing flag-rate thresholds on a simulated set of cohorts, and weighting milestones by typical duration rather than a flat count.</p>
+      <p class="pull">Even a well-designed pace score is worthless if a 2-client cohort and a 200-client cohort get flagged by the same rule, the noise floor and lookback window exist specifically to stop that from happening.</p>
+    </section>
+
+    <section>
+      <h2><span class="kicker">Interface</span>See it work</h2>
+      <p>The demo shows the analyst queue, the step by step math behind each score, and what happens to each cohort as deadlines get closer.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="../demos/litops.html">Try the demo</a></div>
+    </section>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-stamp">Case 02 of 6</div>
+    <div class="footer-links">
+      <a href="resume-builder.html">Previous</a>
+      <a href="cta-tracker.html">Next case</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/vendor/lenis.min.js"></script>
+<script>
+if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const l=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,wheelMultiplier:1});(function r(t){l.raf(t);requestAnimationFrame(r)})(performance.now())}
+</script>
+</body>
+</html>

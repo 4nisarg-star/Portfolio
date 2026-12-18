@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berwyn tracker demo</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="demo.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"></head><body>
+<div class="wrap"><p style="padding-top:22px"><a class="back-link" href="../projects/cta-tracker.html">Back to project</a></p>
+<h1>Berwyn Red Line Tracker: demo</h1><p class="project-dek">When is my next train, without opening a transit app?</p>
+<div class="metrics">
+<div class="metric"><b>30s</b><strong>Auto refresh</strong><span>No tapping while getting ready</span></div>
+<div class="metric"><b>2</b><strong>Platforms on one screen</strong><span>Northbound and southbound together</span></div>
+<div class="metric"><b>1</b><strong>Station</strong><span>Berwyn only, so there is nothing to search</span></div></div>
+<p class="note">Simulated arrivals. The live app calls the CTA Train Tracker API and needs a free CTA key.</p>
+<div class="cols"><div class="panel"><strong>North</strong><div id="n"></div></div><div class="panel"><strong>South</strong><div id="s"></div></div></div>
+<p class="note">Next refresh in <b id="t">30</b>s</p>
+<h2>The break, reproduced</h2><p class="note">The station rebuild changed Berwyn's IDs and the old ones stopped returning trains.</p>
+<label>Station ID mapping<select id="map"><option value="new">Current (30066, 30067)</option><option value="old">Retired mapping</option></select></label>
+<script>
+const el=id=>document.getElementById(id);
+const make=d=>{let t=1+Math.floor(Math.random()*4);return [0,1,2].map(()=>{const x={d,sec:t*60};t+=4+Math.floor(Math.random()*7);return x})};
+let N=make('Howard'),S=make('95th'),left=30;
+function draw(){const old=el('map').value==='old';
+for(const [id,list] of [['n',N],['s',S]]) el(id).innerHTML=old?'<p class="note">No arrivals returned.</p>':'<table>'+list.map(x=>`<tr><td>Red Line to ${x.d}</td><td><b>${x.sec<60?'Due':Math.ceil(x.sec/60)+' min'}</b></td></tr>`).join('')+'</table>';
+el('t').textContent=left;}
+setInterval(()=>{left--;for(const L of [N,S]){L.forEach(x=>x.sec--);if(L[0].sec<0){L.shift();L.push({d:L[0].d,sec:L[L.length-1].sec+360})}}if(!left)left=30;draw()},1000);
+el('map').onchange=draw;draw();
+</script></div></body></html>

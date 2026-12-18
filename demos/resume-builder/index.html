@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder Demo</title>
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <!-- ===================== TOP NAV ===================== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">Resume Builder</div>
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="tailor" role="tab">Tailor Resume</button>
+        <button class="nav-tab" data-tab="applications" role="tab">Past Applications</button>
+        <button class="nav-tab" data-tab="profile" role="tab">Master Profile</button>
+      </div>
+      <div class="nav-right">
+        <button id="cost-pill" class="cost-pill" title="View cost breakdown">Simulated spend: $0.00</button>
+        <button id="key-btn" hidden class="icon-btn" title="Change API key" aria-label="Change API key">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 0 0-5 5v3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== ERROR BANNER ===================== -->
+  <div id="banner-host" class="banner-host"></div>
+
+  <div class="demo-bar">
+    <div class="demo-card">
+      <p><strong>Interactive demo.</strong> <span class="muted">Exam Pole is made up and the AI is simulated: nothing is sent to Claude and nothing costs money. Built by Nisarg Brahmbhatt.</span></p>
+      <div class="demo-actions">
+        <span class="mini-label" style="margin:0">1. Pick a job to test against</span>
+        <button id="demo-reset" class="btn btn-ghost btn-xs" style="margin-left:auto">Reset demo</button>
+      </div>
+      <div id="demo-jobs" class="demo-jobs"></div>
+      <p class="muted small" style="margin:8px 0 0">2. Click <strong>Tailor My Resume</strong>. 3. Try one of the three suggested edits under your resume. 4. Approve it, compare versions, and download the PDF.</p>
+      <details>
+        <summary>How it works</summary>
+        <ol class="demo-flow small">
+          <li><strong>Read the job post</strong> (small model): pulls out required and preferred skills.</li>
+          <li><strong>Write the resume</strong> (larger model): picks the most relevant work from the Master Profile. It may not invent facts.</li>
+          <li><strong>Check it</strong> (free, in your browser): scores keyword coverage and flags unsupported details.</li>
+          <li><strong>Edit it</strong>: type a change. The app restates it as clear steps, you approve, and it saves a new version you can compare.</li>
+          <li><strong>Export and track</strong>: download a one-page PDF and log the outcome under Past Applications.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Behind the scenes (<span id="demo-count">0</span> AI calls)</summary>
+        <ul id="demo-log"><li class="demo-empty muted">Each simulated AI call shows up here with its token count and cost.</li></ul>
+      </details>
+    </div>
+  </div>
+
+  <main class="main">
+    <!-- ===================== TAB 1: TAILOR ===================== -->
+    <section id="tab-tailor" class="tab-panel active">
+      <div class="tailor-grid">
+        <!-- LEFT: input -->
+        <div class="tailor-left">
+          <div class="card pad">
+            <label class="field-label">Job description</label>
+            <textarea id="jd-input" class="jd-textarea" placeholder="Paste job description here..."></textarea>
+            <a href="#" id="add-custom-link" class="inline-link">+ Add job-specific content for this application</a>
+            <div id="custom-stage-host" class="custom-stage-host"></div>
+            <div id="pending-custom-list" class="pending-custom-list"></div>
+            <div id="compat-gate-host" class="compat-gate-host"></div>
+            <button id="tailor-btn" class="btn btn-primary btn-full">Tailor My Resume</button>
+          </div>
+        </div>
+        <!-- RIGHT: output -->
+        <div class="tailor-right">
+          <div id="tailor-output" class="tailor-output">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+              <p>Paste a job description and click Tailor My Resume to get a one-page tailored resume with an ATS score.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: PAST APPLICATIONS ===================== -->
+    <section id="tab-applications" class="tab-panel">
+      <div class="card pad">
+        <div class="apps-header">
+          <input id="apps-search" class="text-input" type="text" placeholder="Search by company or role..." />
+          <button id="outcomes-btn" class="btn btn-ghost">View Outcomes</button>
+        </div>
+        <div id="apps-list" class="apps-list"></div>
+      </div>
+      <div class="card pad backup-card">
+        <div class="field-label">Backup</div>
+        <p class="muted small">Your Master Profile and application history live only in this browser. Keep a backup somewhere safe.</p>
+        <div class="row-gap">
+          <button id="export-btn" class="btn btn-ghost">Download My Data</button>
+          <button id="import-btn" class="btn btn-ghost">Import Data</button>
+          <input id="import-file" type="file" accept="application/json" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: MASTER PROFILE ===================== -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="card pad">
+        <div class="profile-header">
+          <div>
+            <h2 class="profile-title">Master Profile</h2>
+            <p class="muted small">This is your permanent resume content library. Every tailored resume pulls from here.</p>
+          </div>
+          <div class="row-gap">
+            <button id="version-history-btn" class="btn btn-ghost">Version History</button>
+            <button id="preview-full-profile-btn" class="btn btn-ghost">Preview Full Profile</button>
+            <button id="add-entry-btn" class="btn btn-primary">+ Add New Entry</button>
+          </div>
+        </div>
+        <div id="profile-stage-host" class="custom-stage-host"></div>
+        <div id="profile-confirm-save-host"></div>
+        <div id="profile-list" class="profile-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== APP DRAWER (application view) ===================== -->
+  <div id="app-drawer" class="drawer-overlay" hidden>
+    <div class="drawer">
+      <div id="app-drawer-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== COST DRAWER ===================== -->
+  <div id="cost-drawer" class="drawer-overlay right" hidden>
+    <div class="drawer drawer-right">
+      <div id="cost-drawer-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== OUTCOMES DRAWER ===================== -->
+  <div id="outcomes-drawer" class="drawer-overlay right" hidden>
+    <div class="drawer drawer-right">
+      <div id="outcomes-drawer-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== FULL PROFILE PREVIEW DRAWER ===================== -->
+  <div id="profile-preview-drawer" class="drawer-overlay" hidden>
+    <div class="drawer">
+      <div id="profile-preview-drawer-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MASTER PROFILE VERSION HISTORY DRAWER ===================== -->
+  <div id="version-history-drawer" class="drawer-overlay" hidden>
+    <div class="drawer">
+      <div id="version-history-drawer-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== COMPARISON OVERLAY (A/B feature) ===================== -->
+  <div id="compare-overlay" class="compare-overlay" hidden>
+    <div id="compare-content" class="compare-content"></div>
+  </div>
+
+  <!-- ===================== API KEY MODAL ===================== -->
+  <div id="key-modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h3 class="modal-title">Anthropic API key</h3>
+      <p class="muted small">Not used in this demo.</p>
+      <input id="key-input" class="text-input" type="password" placeholder="sk-ant-..." />
+      <div class="modal-actions">
+        <button id="key-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="key-save" class="btn btn-primary">Save key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== GENERIC CONFIRM MODAL ===================== -->
+  <div id="confirm-modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h3 id="confirm-title" class="modal-title"></h3>
+      <p id="confirm-body" class="muted small"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="confirm-ok" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="ats.js"></script>
+  <script src="factcheck.js"></script>
+  <script src="injection-check.js"></script>
+  <script src="prompts/tailoring-system.v2.js"></script>
+  <script src="prompts/tailor-user.v2.js"></script>
+  <script src="prompts/refine-user.v2.js"></script>
+  <script src="prompts/pagefit-user.v2.js"></script>
+  <script src="prompts/reframe-system.v1.js"></script>
+  <script src="prompts/reframe-user.v1.js"></script>
+  <script src="prompts/profile-parse.v1.js"></script>
+  <script src="prompts/jd-parse-system.v1.js"></script>
+  <script src="prompts/jd-parse-user.v1.js"></script>
+  <script src="prompts/gutcheck-system.v1.js"></script>
+  <script src="prompts/gutcheck-user.v1.js"></script>
+  <script src="api.js"></script>
+  <script src="demo.js"></script>
+  <script src="demo-ui.js"></script>
+  <script src="pdf-export.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
