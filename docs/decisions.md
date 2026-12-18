@@ -25,5 +25,10 @@ Running log of design and structure decisions for the portfolio repo.
 
 ## To do by hand (see README template section 6)
 
-- Capture a real home-page screenshot and save as `docs/screenshot-home.png`, then swap it into the README in place of the thumbnail placeholder.
 - Set the GitHub repo description, website field, and topics.
+- Upload `docs/social-preview.png` (1280x640) as the repo's social preview image in Settings.
+
+## Screenshots
+
+- `docs/screenshot-home.png`: real capture of the live home page (deep OLED-black gradient), used in the README.
+- `docs/social-preview.png`: 1280x640 crop of the same, for the GitHub social preview.

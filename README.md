@@ -4,9 +4,7 @@ Personal portfolio site for Nisarg Brahmbhatt. A single static page with a dark,
 
 **Live demo:** https://nisargbportfolio.netlify.app
 
-![Portfolio home](assets/img/thumb-resume.png)
-
-> Replace the screenshot above with a real capture of the live home page (`docs/screenshot-home.png`) once deployed. See [Decisions](#decisions-i-made) for why the thumbnail is used as a placeholder.
+![Portfolio home](docs/screenshot-home.png)
 
 ## Key metrics
 
