@@ -19,16 +19,16 @@
 html{overflow-x:hidden}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}.ambient-orb{animation:none!important}}
 body{margin:0;font-family:var(--body);font-size:16px;line-height:1.6;color:#e0e0e0;-webkit-font-smoothing:antialiased;
-  background:linear-gradient(135deg,#000000,#080b14,#141b29,#1f1f1f);position:relative;overflow-x:hidden}
+  background:linear-gradient(135deg,#000000,#040208,#0c0518,#140a22);position:relative;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 img{max-width:100%;display:block}
 h1,h2,h3,h4{font-family:var(--head);color:#fff;margin:0}
 p{color:#e8e8e8;line-height:1.6;margin:0}
 
-.ambient-orb{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;opacity:.28;pointer-events:none}
-.orb-1{width:60vw;height:60vh;background:radial-gradient(circle,#0ff 0%,transparent 60%);top:-10vh;left:-10vw;animation:floatOrb1 20s infinite alternate ease-in-out}
-.orb-2{width:50vw;height:50vh;background:radial-gradient(circle,#8a2be2 0%,transparent 60%);bottom:-10vh;right:-10vw;animation:floatOrb2 25s infinite alternate ease-in-out}
+.ambient-orb{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;opacity:.26;pointer-events:none}
+.orb-1{width:60vw;height:60vh;background:radial-gradient(circle,#6a1fb0 0%,transparent 60%);top:-10vh;left:-10vw;animation:floatOrb1 20s infinite alternate ease-in-out}
+.orb-2{width:50vw;height:50vh;background:radial-gradient(circle,#3c0a6b 0%,transparent 60%);bottom:-10vh;right:-10vw;animation:floatOrb2 25s infinite alternate ease-in-out}
 @keyframes floatOrb1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(10vw,15vh) scale(1.1)}}
 @keyframes floatOrb2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-10vw,-10vh) scale(1.2)}}
 .noise-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:999;opacity:.04;
