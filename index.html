@@ -168,6 +168,27 @@ html.lenis,html.lenis body{height:auto}
 ::-webkit-scrollbar-track{background:#0a0a0a;border-left:1px solid rgba(255,255,255,.05)}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.4)}
+
+/* project modal */
+.project-card{cursor:pointer}
+.pm{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px}
+.pm[hidden]{display:none}
+.pm-back{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .35s ease}
+.pm-dialog{position:relative;width:100%;max-width:700px;max-height:calc(100vh - 48px);overflow:auto;background:#0d0d0d;border:1px solid rgba(255,255,255,.1);border-radius:24px;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.pm.open .pm-back{opacity:1}.pm.open .pm-dialog{opacity:1;transform:none}
+.pm-img{background:#111;aspect-ratio:16/8.6;overflow:hidden}
+.pm-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.pm-body{padding:2rem 2.2rem 2.4rem}
+.pm-body h3{font-size:clamp(1.7rem,4vw,2.3rem);color:#fff;margin:0 0 1rem;letter-spacing:.01em}
+.pm-tools{font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:0 0 1.4rem}
+.pm-desc{font-size:1.08rem;line-height:1.75;color:rgba(255,255,255,.85);margin:0 0 2rem}
+.pm-actions{display:flex;gap:12px;flex-wrap:wrap}
+.pm-btn,.pm-ghost{display:inline-flex;align-items:center;padding:.9rem 1.7rem;border-radius:10px;font-weight:600;font-size:1.05rem;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.pm-btn{background:#fff;color:#000}.pm-btn:hover{transform:translateY(-2px)}
+.pm-ghost{border:1px solid rgba(255,255,255,.25);color:#fff}.pm-ghost:hover{border-color:#fff}
+.pm-x{position:absolute;top:14px;right:16px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s}
+.pm-x:hover{background:rgba(0,0,0,.75)}
+@media(max-width:560px){.pm{padding:12px}.pm-body{padding:1.5rem 1.3rem 1.8rem}}
 </style>
 </head>
 <body>
@@ -239,43 +260,43 @@ html.lenis,html.lenis body{height:auto}
     <h2 class="section-title reveal">Projects</h2>
     <div class="proj-grid">
 
-        <a class="project-card reveal" href="projects/resume-builder.html">
+        <a class="project-card reveal" href="projects/resume-builder.html" data-project="resume-builder">
           <span class="proj-badge demo"><span class="dot"></span>Live demo</span>
           <img class="minimal-thumbnail" src="assets/img/thumb-resume.png" alt="Resume Builder">
           <div class="proj-static-label"><h3>Resume Builder</h3></div>
-          <div class="minimal-overlay"><h3>Resume Builder</h3><p>Claude API · JavaScript · 122 tests</p></div>
+          <div class="minimal-overlay"><h3>Resume Builder</h3><p>Claude API · JavaScript · PDF export · 122 automated tests</p></div>
         </a>
 
-        <a class="project-card reveal" href="projects/litops-pace.html">
+        <a class="project-card reveal" href="projects/litops-pace.html" data-project="litops">
           <span class="proj-badge demo"><span class="dot"></span>Prototype · Demo</span>
-          <img class="minimal-thumbnail" src="assets/img/thumb-litops.png" alt="LitOps Pace">
+          <img class="minimal-thumbnail" src="assets/img/thumb-litops.png" alt="LitOps Pace Intelligence">
           <div class="proj-static-label"><h3>LitOps Pace Intelligence</h3></div>
-          <div class="minimal-overlay"><h3>LitOps Pace Intelligence</h3><p>Python · SQL · Scoring engine</p></div>
+          <div class="minimal-overlay"><h3>LitOps Pace Intelligence</h3><p>Python · SQL · Scoring engine · Analytics</p></div>
         </a>
 
-        <a class="project-card reveal" href="projects/cta-tracker.html">
-          <span class="proj-badge live"><span class="dot"></span>Live · Demo</span>
-          <img class="minimal-thumbnail" src="assets/img/thumb-cta.png" alt="Berwyn Red Line Tracker">
-          <div class="proj-static-label"><h3>Berwyn Red Line Tracker</h3></div>
-          <div class="minimal-overlay"><h3>Berwyn Red Line Tracker</h3><p>PWA · Live CTA API · Netlify</p></div>
+        <a class="project-card reveal" href="projects/cta-tracker.html" data-project="redline">
+          <span class="proj-badge live"><span class="dot"></span>Live · Open source</span>
+          <img class="minimal-thumbnail" src="assets/img/thumb-cta.png" alt="Red Line Live">
+          <div class="proj-static-label"><h3>Red Line Live</h3></div>
+          <div class="minimal-overlay"><h3>Red Line Live</h3><p>React · TypeScript · Vite · PWA · CTA API · Netlify</p></div>
         </a>
 
-        <a class="project-card reveal" href="projects/laundry-assistant.html">
+        <a class="project-card reveal" href="projects/laundry-assistant.html" data-project="laundry">
           <span class="proj-badge live"><span class="dot"></span>Live</span>
           <img class="minimal-thumbnail" src="assets/img/thumb-laundry.png" alt="LG Laundry Assistant">
           <div class="proj-static-label"><h3>LG Laundry Assistant</h3></div>
           <div class="minimal-overlay"><h3>LG Laundry Assistant</h3><p>Voice UI · Structured data · Vercel</p></div>
         </a>
 
-        <a class="project-card reveal" href="projects/senyum-rakyat.html">
-          <span class="proj-badge"><span class="dot"></span>Business plan</span>
+        <a class="project-card reveal" href="projects/senyum-rakyat.html" data-project="senyum">
+          <span class="proj-badge "><span class="dot"></span>Business plan</span>
           <img class="minimal-thumbnail" src="assets/img/thumb-senyum.png" alt="Senyum Rakyat">
           <div class="proj-static-label"><h3>Senyum Rakyat</h3></div>
-          <div class="minimal-overlay"><h3>Senyum Rakyat</h3><p>Market entry · Financial modeling</p></div>
+          <div class="minimal-overlay"><h3>Senyum Rakyat</h3><p>Market entry · Distribution · Financial modeling</p></div>
         </a>
 
-        <a class="project-card reveal" href="projects/personal-os.html">
-          <span class="proj-badge"><span class="dot"></span>In build</span>
+        <a class="project-card reveal" href="projects/personal-os.html" data-project="pos">
+          <span class="proj-badge "><span class="dot"></span>In build</span>
           <img class="minimal-thumbnail" src="assets/img/thumb-personalos.png" alt="Personal Operating System">
           <div class="proj-static-label"><h3>Personal Operating System</h3></div>
           <div class="minimal-overlay"><h3>Personal Operating System</h3><p>Claude API · Node.js · Trust boundaries</p></div>
@@ -323,10 +344,24 @@ html.lenis,html.lenis body{height:auto}
 
 <footer class="minimal-footer"><p>&copy; 2026 Nisarg Brahmbhatt.</p></footer>
 
+
+<div class="pm" id="pm" hidden aria-hidden="true">
+  <div class="pm-back" data-close></div>
+  <div class="pm-dialog" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <button class="pm-x" data-close aria-label="Close">&times;</button>
+    <div class="pm-img"><img id="pm-img" alt=""></div>
+    <div class="pm-body">
+      <h3 id="pm-title"></h3>
+      <p class="pm-tools" id="pm-tools"></p>
+      <p class="pm-desc" id="pm-desc"></p>
+      <div class="pm-actions"><a class="pm-btn" id="pm-link"></a><a class="pm-ghost" id="pm-case"></a></div>
+    </div>
+  </div>
+</div>
 <script src="assets/vendor/lenis.min.js"></script>
 <script>
 /* smooth scrolling: same Lenis settings as the reference site */
-let lenis=null;
+var lenis=null;
 if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
   lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),orientation:"vertical",gestureOrientation:"vertical",smoothWheel:true,wheelMultiplier:1});
   (function raf(time){lenis.raf(time);requestAnimationFrame(raf)})(performance.now());
@@ -414,6 +449,29 @@ document.querySelectorAll('main section').forEach(s=>so.observe(s));
       setTimeout(()=>{msg.hidden=true;fields.style.display='flex';fields.hidden=false;btn.disabled=false},3000);
     }catch(_){msg.hidden=false;msg.innerHTML='Could not send. Please email <a class="contact-link" href="mailto:4nisarg@gmail.com">4nisarg@gmail.com</a>.';btn.disabled=false}
   });
+})();
+
+/* project modal: tile click opens image, title, tools, description, link */
+(function(){
+  const D={"resume-builder": {"title": "Resume Builder", "tools": "Claude API, JavaScript, PDF export, 122 automated tests", "desc": "A browser app that tailors a resume to a job description without letting the model rewrite skills or certifications. Your data stays in the browser, and 122 automated tests guard the output.", "link": "demos/resume-builder/index.html", "label": "Try the Demo", "case": "projects/resume-builder.html", "ext": false, "img": "thumb-resume.png"}, "litops": {"title": "LitOps Pace Intelligence", "tools": "Python, SQL, Scoring engine, Analytics", "desc": "A systems design project modeling a litigation operations analytics platform. It scores client milestone pace daily across many campaigns and routes problems through a 3-level escalation chain.", "link": "demos/litops.html", "label": "Try the Demo", "case": "projects/litops-pace.html", "ext": false, "img": "thumb-litops.png"}, "redline": {"title": "Red Line Live", "tools": "React, TypeScript, Vite, PWA, CTA API, Netlify", "desc": "An installable dashboard showing live CTA Red Line arrivals for the Berwyn stop, built for daily use rather than as a demo. Pushes to the repo auto-deploy through Netlify.", "link": "https://github.com/4nisarg-star/Red-Line-Live", "label": "View on GitHub", "case": "projects/cta-tracker.html", "ext": true, "img": "thumb-cta.png"}, "laundry": {"title": "LG Laundry Assistant", "tools": "Voice UI, Structured data, Vercel", "desc": "A voice-activated laundry cycle recommender built on a structured 42-item database, with a human-validated pipeline for adding new items.", "link": "https://lande-puce.vercel.app", "label": "Visit Site", "case": "projects/laundry-assistant.html", "ext": true, "img": "thumb-laundry.png"}, "senyum": {"title": "Senyum Rakyat", "tools": "Market entry, Distribution, Financial modeling", "desc": "A subscription oral care social enterprise designed for Malaysia's B40 population: full market entry, distribution, and financial model, submitted as a two-part Global Business Plan.", "link": "assets/senyum-rakyat-plan.docx", "label": "View the Plan", "case": "projects/senyum-rakyat.html", "ext": true, "img": "thumb-senyum.png"}, "pos": {"title": "Personal Operating System", "tools": "Claude API, Node.js, Trust boundaries", "desc": "An AI-powered job search automation system built around one rule: Claude suggests, you decide. In active build, no live demo yet.", "link": "projects/personal-os.html", "label": "Read the Case Study", "case": null, "ext": false, "img": "thumb-personalos.png"}}, pm=document.getElementById('pm'); let last=null;
+  const $=id=>document.getElementById(id);
+  function open(id,from){
+    const p=D[id]; if(!p) return; last=from;
+    $('pm-img').src='assets/img/'+p.img; $('pm-img').alt=p.title; $('pm-title').textContent=p.title;
+    $('pm-tools').textContent=p.tools.split(', ').join(', '); $('pm-desc').textContent=p.desc;
+    const l=$('pm-link'); l.href=p.link; l.textContent=p.label+(p.ext?' \u2197':''); if(p.ext){l.target='_blank';l.rel='noopener'}else{l.removeAttribute('target')}
+    const c=$('pm-case'); if(p.case){c.hidden=false;c.href=p.case;c.textContent='Case study'}else c.hidden=true;
+    pm.hidden=false; pm.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>pm.classList.add('open'));
+    if(window.lenis) lenis.stop(); document.documentElement.style.overflow='hidden'; pm.querySelector('.pm-x').focus();
+  }
+  function close(){
+    pm.classList.remove('open'); pm.setAttribute('aria-hidden','true');
+    setTimeout(()=>{pm.hidden=true},350);
+    if(window.lenis) lenis.start(); document.documentElement.style.overflow=''; last&&last.focus();
+  }
+  document.querySelectorAll('[data-project]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a.dataset.project,a)}));
+  pm.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)close()});
 })();
 </script>
 </body>
