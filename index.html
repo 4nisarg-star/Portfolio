@@ -260,26 +260,19 @@ html.lenis,html.lenis body{height:auto}
   <div class="shell">
     <h2 class="section-title reveal">Projects</h2>
     <div class="proj-grid">
-
-        <a class="project-card reveal" href="projects/resume-builder.html" data-project="resume-builder">
-          <span class="proj-badge demo"><span class="dot"></span>Live demo</span>
-          <img class="minimal-thumbnail" src="assets/img/thumb-resume.png" alt="Resume Builder">
-          <div class="proj-static-label"><h3>Resume Builder</h3></div>
-          <div class="minimal-overlay"><h3>Resume Builder</h3><p>Claude API · JavaScript · PDF export · 122 automated tests</p></div>
+        <a class="project-card reveal" href="projects/cta-tracker.html" data-project="redline">
+          <span class="proj-badge live"><span class="dot"></span>Live · Open source</span>
+          <img class="minimal-thumbnail" src="assets/img/thumb-redline.png" alt="Red Line Live">
+          <div class="proj-static-label"><h3>Red Line Live</h3></div>
+          <div class="minimal-overlay"><h3>Red Line Live</h3><p>React · TypeScript · Vite · PWA · CTA API · Netlify</p></div>
         </a>
+
 
         <a class="project-card reveal" href="projects/litops-pace.html" data-project="litops">
           <span class="proj-badge demo"><span class="dot"></span>Prototype · Demo</span>
           <img class="minimal-thumbnail" src="assets/img/thumb-litops.png" alt="LitOps Pace Intelligence">
           <div class="proj-static-label"><h3>LitOps Pace Intelligence</h3></div>
           <div class="minimal-overlay"><h3>LitOps Pace Intelligence</h3><p>Python · SQL · Scoring engine · Analytics</p></div>
-        </a>
-
-        <a class="project-card reveal" href="projects/cta-tracker.html" data-project="redline">
-          <span class="proj-badge live"><span class="dot"></span>Live · Open source</span>
-          <img class="minimal-thumbnail" src="assets/img/thumb-redline.png" alt="Red Line Live">
-          <div class="proj-static-label"><h3>Red Line Live</h3></div>
-          <div class="minimal-overlay"><h3>Red Line Live</h3><p>React · TypeScript · Vite · PWA · CTA API · Netlify</p></div>
         </a>
 
         <a class="project-card reveal" href="projects/senyum-rakyat.html" data-project="senyum">
@@ -440,7 +433,7 @@ document.querySelectorAll('main section').forEach(s=>so.observe(s));
 
 /* project modal: tile click opens image, title, tools, description, link */
 (function(){
-  const D={"resume-builder": {"title": "Resume Builder", "tools": "Claude API, JavaScript, PDF export, 122 automated tests", "desc": "A browser app that tailors a resume to a job description without letting the model rewrite skills or certifications. Your data stays in the browser, and 122 automated tests guard the output.", "link": "demos/resume-builder/index.html", "label": "Try the Demo", "case": "projects/resume-builder.html", "ext": false, "img": "thumb-resume.png"}, "litops": {"title": "LitOps Pace Intelligence", "tools": "Python, SQL, Scoring engine, Analytics", "desc": "A systems design project modeling a litigation operations analytics platform. It scores client milestone pace daily across many campaigns and routes problems through a 3-level escalation chain.", "link": "demos/litops.html", "label": "Try the Demo", "case": "projects/litops-pace.html", "ext": false, "img": "thumb-litops.png"}, "redline": {"title": "Red Line Live", "tools": "React, TypeScript, Vite, PWA, CTA Train Tracker API, Netlify", "desc": "A free, installable app that tracks the CTA Red Line across all 33 stations, refreshing every 10 seconds from the public CTA Train Tracker API. Built-in rate limits and caching keep it fast for riders while protecting the API from overload.", "link": "https://red-line-live.netlify.app", "label": "Visit Live App", "case": null, "ext": true, "img": "redline-banner.png", "wide": true}, "senyum": {"title": "Senyum Rakyat", "tools": "Market entry, Distribution, Financial modeling", "desc": "A subscription oral care social enterprise designed for Malaysia's B40 population: full market entry, distribution, and financial model, submitted as a two-part Global Business Plan.", "link": "assets/senyum-rakyat-plan.docx", "label": "View the Plan", "case": "projects/senyum-rakyat.html", "ext": true, "img": "thumb-senyum.png"}}, pm=document.getElementById('pm'); let last=null;
+  const D={"litops": {"title": "LitOps Pace Intelligence", "tools": "Python, SQL, Scoring engine, Analytics", "desc": "A systems design project modeling a litigation operations analytics platform. It scores client milestone pace daily across many campaigns and routes problems through a 3-level escalation chain.", "link": "demos/litops.html", "label": "Try the Demo", "case": "projects/litops-pace.html", "ext": false, "img": "thumb-litops.png"}, "redline": {"title": "Red Line Live", "tools": "React, TypeScript, Vite, PWA, CTA Train Tracker API, Netlify", "desc": "A free, installable app that tracks the CTA Red Line across all 33 stations, refreshing every 10 seconds from the public CTA Train Tracker API. Built-in rate limits and caching keep it fast for riders while protecting the API from overload.", "link": "https://red-line-live.netlify.app", "label": "Visit Live App", "case": null, "ext": true, "img": "redline-banner.png", "wide": true}, "senyum": {"title": "Senyum Rakyat", "tools": "Market entry, Distribution, Financial modeling", "desc": "A subscription oral care social enterprise designed for Malaysia's B40 population: full market entry, distribution, and financial model, submitted as a two-part Global Business Plan.", "link": "assets/senyum-rakyat-plan.docx", "label": "View the Plan", "case": "projects/senyum-rakyat.html", "ext": true, "img": "thumb-senyum.png"}}, pm=document.getElementById('pm'); let last=null;
   const $=id=>document.getElementById(id);
   function open(id,from){
     const p=D[id]; if(!p) return; last=from;
