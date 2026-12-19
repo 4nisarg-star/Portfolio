@@ -281,25 +281,11 @@ html.lenis,html.lenis body{height:auto}
           <div class="minimal-overlay"><h3>Red Line Live</h3><p>React · TypeScript · Vite · PWA · CTA API · Netlify</p></div>
         </a>
 
-        <a class="project-card reveal" href="projects/laundry-assistant.html" data-project="laundry">
-          <span class="proj-badge live"><span class="dot"></span>Live</span>
-          <img class="minimal-thumbnail" src="assets/img/thumb-laundry.png" alt="LG Laundry Assistant">
-          <div class="proj-static-label"><h3>LG Laundry Assistant</h3></div>
-          <div class="minimal-overlay"><h3>LG Laundry Assistant</h3><p>Voice UI · Structured data · Vercel</p></div>
-        </a>
-
         <a class="project-card reveal" href="projects/senyum-rakyat.html" data-project="senyum">
           <span class="proj-badge "><span class="dot"></span>Business plan</span>
           <img class="minimal-thumbnail" src="assets/img/thumb-senyum.png" alt="Senyum Rakyat">
           <div class="proj-static-label"><h3>Senyum Rakyat</h3></div>
           <div class="minimal-overlay"><h3>Senyum Rakyat</h3><p>Market entry · Distribution · Financial modeling</p></div>
-        </a>
-
-        <a class="project-card reveal" href="projects/personal-os.html" data-project="pos">
-          <span class="proj-badge "><span class="dot"></span>In build</span>
-          <img class="minimal-thumbnail" src="assets/img/thumb-personalos.png" alt="Personal Operating System">
-          <div class="proj-static-label"><h3>Personal Operating System</h3></div>
-          <div class="minimal-overlay"><h3>Personal Operating System</h3><p>Claude API · Node.js · Trust boundaries</p></div>
         </a>
 
       </div>
@@ -453,7 +439,7 @@ document.querySelectorAll('main section').forEach(s=>so.observe(s));
 
 /* project modal: tile click opens image, title, tools, description, link */
 (function(){
-  const D={"resume-builder": {"title": "Resume Builder", "tools": "Claude API, JavaScript, PDF export, 122 automated tests", "desc": "A browser app that tailors a resume to a job description without letting the model rewrite skills or certifications. Your data stays in the browser, and 122 automated tests guard the output.", "link": "demos/resume-builder/index.html", "label": "Try the Demo", "case": "projects/resume-builder.html", "ext": false, "img": "thumb-resume.png"}, "litops": {"title": "LitOps Pace Intelligence", "tools": "Python, SQL, Scoring engine, Analytics", "desc": "A systems design project modeling a litigation operations analytics platform. It scores client milestone pace daily across many campaigns and routes problems through a 3-level escalation chain.", "link": "demos/litops.html", "label": "Try the Demo", "case": "projects/litops-pace.html", "ext": false, "img": "thumb-litops.png"}, "redline": {"title": "Red Line Live", "tools": "React, TypeScript, Vite, PWA, CTA API, Netlify", "desc": "An installable dashboard showing live CTA Red Line arrivals for the Berwyn stop, built for daily use rather than as a demo. Pushes to the repo auto-deploy through Netlify.", "link": "https://github.com/4nisarg-star/Red-Line-Live", "label": "View on GitHub", "case": "projects/cta-tracker.html", "ext": true, "img": "thumb-cta.png"}, "laundry": {"title": "LG Laundry Assistant", "tools": "Voice UI, Structured data, Vercel", "desc": "A voice-activated laundry cycle recommender built on a structured 42-item database, with a human-validated pipeline for adding new items.", "link": "https://lande-puce.vercel.app", "label": "Visit Site", "case": "projects/laundry-assistant.html", "ext": true, "img": "thumb-laundry.png"}, "senyum": {"title": "Senyum Rakyat", "tools": "Market entry, Distribution, Financial modeling", "desc": "A subscription oral care social enterprise designed for Malaysia's B40 population: full market entry, distribution, and financial model, submitted as a two-part Global Business Plan.", "link": "assets/senyum-rakyat-plan.docx", "label": "View the Plan", "case": "projects/senyum-rakyat.html", "ext": true, "img": "thumb-senyum.png"}, "pos": {"title": "Personal Operating System", "tools": "Claude API, Node.js, Trust boundaries", "desc": "An AI-powered job search automation system built around one rule: Claude suggests, you decide. In active build, no live demo yet.", "link": "projects/personal-os.html", "label": "Read the Case Study", "case": null, "ext": false, "img": "thumb-personalos.png"}}, pm=document.getElementById('pm'); let last=null;
+  const D={"resume-builder": {"title": "Resume Builder", "tools": "Claude API, JavaScript, PDF export, 122 automated tests", "desc": "A browser app that tailors a resume to a job description without letting the model rewrite skills or certifications. Your data stays in the browser, and 122 automated tests guard the output.", "link": "demos/resume-builder/index.html", "label": "Try the Demo", "case": "projects/resume-builder.html", "ext": false, "img": "thumb-resume.png"}, "litops": {"title": "LitOps Pace Intelligence", "tools": "Python, SQL, Scoring engine, Analytics", "desc": "A systems design project modeling a litigation operations analytics platform. It scores client milestone pace daily across many campaigns and routes problems through a 3-level escalation chain.", "link": "demos/litops.html", "label": "Try the Demo", "case": "projects/litops-pace.html", "ext": false, "img": "thumb-litops.png"}, "redline": {"title": "Red Line Live", "tools": "React, TypeScript, Vite, PWA, CTA API, Netlify", "desc": "An installable dashboard showing live CTA Red Line arrivals for the Berwyn stop, built for daily use rather than as a demo. Pushes to the repo auto-deploy through Netlify.", "link": "https://github.com/4nisarg-star/Red-Line-Live", "label": "View on GitHub", "case": "projects/cta-tracker.html", "ext": true, "img": "thumb-cta.png"}, "senyum": {"title": "Senyum Rakyat", "tools": "Market entry, Distribution, Financial modeling", "desc": "A subscription oral care social enterprise designed for Malaysia's B40 population: full market entry, distribution, and financial model, submitted as a two-part Global Business Plan.", "link": "assets/senyum-rakyat-plan.docx", "label": "View the Plan", "case": "projects/senyum-rakyat.html", "ext": true, "img": "thumb-senyum.png"}, }, pm=document.getElementById('pm'); let last=null;
   const $=id=>document.getElementById(id);
   function open(id,from){
     const p=D[id]; if(!p) return; last=from;
